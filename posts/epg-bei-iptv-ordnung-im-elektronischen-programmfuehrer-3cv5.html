@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPG bei IPTV: So bringst du Ordnung in deinen elektronischen Programmführer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>EPG bei IPTV: So bringst du Ordnung in deinen elektronischen Programmführer</h1>
+    <p>Wer schon einmal durch hunderte IPTV-Sender gezappt hat, ohne zu wissen, was gerade läuft, kennt das Problem: Ohne funktionierenden Programmführer wird selbst das beste Senderangebot unübersichtlich. Der <strong>EPG</strong> (Electronic Program Guide) ist deshalb weit mehr als ein nettes Extra. Er macht aus einer langen Senderliste ein echtes Fernseherlebnis. In diesem Artikel erfährst du, wie der EPG technisch funktioniert, warum er manchmal leer bleibt oder falsche Zeiten anzeigt und wie du ihn sauber einrichtest.</p>
+
+<h2>Was hinter dem EPG bei IPTV steckt</h2>
+<p>Beim klassischen Kabel- oder Satellitenfernsehen werden Programmdaten direkt mit dem Sendesignal übertragen. Bei IPTV funktioniert das anders: Die Streams und die Programminformationen kommen in der Regel aus <em>zwei getrennten Quellen</em>.</p>
+<ul>
+<li><strong>Die Playlist</strong> (meist im M3U-Format) enthält die Senderliste mit den Stream-Adressen.</li>
+<li><strong>Die EPG-Datei</strong> (meist im XMLTV-Format) enthält die Sendungen mit Titel, Beschreibung, Start- und Endzeit.</li>
+</ul>
+<p>Dein Player muss beide Dateien zusammenführen. Das klappt nur, wenn er weiß, welcher Sender in der Playlist zu welchem Eintrag in der EPG-Datei gehört. Genau an dieser Verknüpfung scheitern die meisten Probleme.</p>
+
+<h3>Die Rolle der tvg-id</h3>
+<p>In einer M3U-Playlist steht vor jedem Stream eine Zeile mit Zusatzinformationen. Entscheidend ist dabei das Attribut <strong>tvg-id</strong>. Es muss exakt mit der Kanal-ID in der XMLTV-Datei übereinstimmen. Steht in der Playlist etwa eine andere Schreibweise als im EPG, bleibt das Programmfeld leer, obwohl beide Dateien für sich genommen korrekt sind. Groß- und Kleinschreibung, Ländercodes oder Zusätze wie „HD“ können hier den Unterschied machen.</p>
+
+<h2>EPG richtig einrichten: Schritt für Schritt</h2>
+<p>Die meisten modernen IPTV-Player unterstützen EPG-Daten. Der grundsätzliche Ablauf ist fast überall gleich:</p>
+<ol>
+<li><strong>EPG-URL besorgen:</strong> Seriöse Anbieter stellen eine eigene XMLTV-Adresse bereit. Bei Xtream-Codes-Zugängen wird der EPG oft automatisch mitgeladen.</li>
+<li><strong>URL im Player hinterlegen:</strong> In den Einstellungen findest du meist einen Punkt wie „EPG-Quelle“ oder „TV-Guide“. Dort trägst du die Adresse ein.</li>
+<li><strong>Aktualisierungsintervall festlegen:</strong> Eine tägliche Aktualisierung reicht in der Regel aus. Zu häufige Updates belasten vor allem schwächere Geräte unnötig.</li>
+<li><strong>Zeitverschiebung prüfen:</strong> Viele Player bieten eine Option für den Zeitversatz. Hier korrigierst du Abweichungen, falls Sendungen eine oder zwei Stunden zu früh oder zu spät angezeigt werden.</li>
+<li><strong>Daten neu laden:</strong> Nach jeder Änderung den EPG manuell aktualisieren, damit die Einstellungen greifen.</li>
+</ol>
+<p>Gerade beim ersten Laden kann es etwas dauern. Umfangreiche EPG-Dateien für viele Sender sind schnell mehrere Megabyte groß, oft zusätzlich komprimiert.</p>
+
+<h2>Typische EPG-Probleme und ihre Lösungen</h2>
+<h3>Der Programmführer bleibt leer</h3>
+<p>Das häufigste Ärgernis. Prüfe zuerst, ob die EPG-URL überhaupt erreichbar ist. Ist sie das, liegt das Problem meist an nicht übereinstimmenden Kanal-IDs. Manche Player erlauben es, Sendern manuell einen EPG-Eintrag zuzuordnen. Das ist mühsam, aber bei einzelnen Lieblingssendern lohnt es sich.</p>
+
+<h3>Die Zeiten stimmen nicht</h3>
+<p>XMLTV-Dateien geben Zeiten mit einer Zeitzonenangabe an. Ignoriert der Player diese oder ist die Zeitzone des Geräts falsch eingestellt, verschiebt sich das gesamte Programm. Ein Klassiker ist der Wechsel zwischen Sommer- und Winterzeit. Kontrolliere zuerst die Systemzeit deines Geräts, bevor du im Player einen manuellen Versatz einstellst.</p>
+
+<h3>Nur für wenige Tage Daten vorhanden</h3>
+<p>Wie weit der EPG in die Zukunft reicht, hängt allein von der Quelle ab. Manche Anbieter liefern nur Daten für den aktuellen Tag, andere für eine ganze Woche. Wer gerne vorausplant, sollte darauf schon bei der Wahl des Anbieters achten.</p>
+
+<h3>Der Player wird langsam</h3>
+<p>Große EPG-Dateien können günstige Streaming-Sticks spürbar ausbremsen. Hilfreich ist es, nur die Sendergruppen zu laden, die du wirklich nutzt, oder ein Gerät mit mehr Arbeitsspeicher zu verwenden.</p>
+
+<h2>Worauf es bei der Wahl des Anbieters ankommt</h2>
+<p>Ein sauber gepflegter Programmführer ist ein gutes Indiz dafür, wie ernst ein Anbieter seinen Dienst nimmt. Achte auf folgende Punkte:</p>
+<ul>
+<li>Wird eine eigene, regelmäßig aktualisierte EPG-Quelle bereitgestellt?</li>
+<li>Passen die Kanal-IDs der Playlist zur EPG-Datei, ohne dass du nacharbeiten musst?</li>
+<li>Enthält der EPG auch Beschreibungen und nicht nur Sendungstitel?</li>
+<li>Werden deutsche Sender mit korrekter Zeitzone gepflegt?</li>
+</ul>
+<p>Wer einen Dienst sucht, bei dem Senderliste und Programmführer von Anfang an aufeinander abgestimmt sind, kann sich zum Beispiel bei <a href="https://deutschlandiptv8k.site">Deutschland IPTV 8K</a> umsehen und das Angebot mit den genannten Kriterien abgleichen. Ein Testzugang ist der beste Weg, um herauszufinden, ob der EPG auf dem eigenen Gerät zuverlässig funktioniert.</p>
+<p>Achte außerdem auf die rechtliche Seite: Nutze nur Angebote, die über die nötigen Rechte an den Inhalten verfügen.</p>
+
+<h2>Fazit: Kleine Einstellung, große Wirkung</h2>
+<p>Ein funktionierender EPG verwandelt IPTV von einer bloßen Linkliste in komfortables Fernsehen. Meistens lassen sich Probleme auf wenige Ursachen zurückführen: eine fehlende oder falsche EPG-URL, nicht passende Kanal-IDs oder eine falsch eingestellte Zeitzone. Wer diese drei Punkte kennt, behebt die meisten Fehler in wenigen Minuten. Und wer bei der Anbieterwahl von Anfang an auf einen gepflegten Programmführer achtet, erspart sich viel Bastelarbeit.</p>
+  </article>
+  <footer>Published 2026-12-25</footer>
+</body>
+</html>
